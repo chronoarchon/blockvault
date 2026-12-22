@@ -1,10 +1,14 @@
 # BlockVault
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](https://www.gnu.org/licenses/gpl-3.0)
+[![Open Source](https://img.shields.io/badge/100%25_Free-Open_Source-brightgreen.svg?style=flat-square)](LICENSE)
+[![WinterShogun Tech](https://img.shields.io/badge/Built_by-WinterShogun_Tech-09090B.svg?style=flat-square)](https://wintershogun.tech)
 [![Language: Rust](https://img.shields.io/badge/Language-Rust-orange.svg?style=flat-square&logo=rust)](https://www.rust-lang.org)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-blue.svg?style=flat-square)](https://github.com/chronoarchon/blockvault)
 [![QA](https://img.shields.io/badge/QA_Suite-12%2F12_Passed-brightgreen.svg?style=flat-square)](https://github.com/chronoarchon/blockvault)
 [![Release](https://img.shields.io/badge/Release-v2.2.0-blueviolet.svg?style=flat-square)](https://github.com/chronoarchon/blockvault/releases)
+
+> **100% Free & Open-Source Everywhere (CLI + Desktop GUI)** — Built with Rust by **[WinterShogun Tech](https://wintershogun.tech)** (`chronoarchon`), creators of **[LynTerminal](https://wintershogun.tech)** offline Rust billing & POS software.
 
 A sovereign, cryptocurrency-grade folder and file encryption engine and CLI written in Rust.
 
@@ -207,6 +211,24 @@ cargo test
 
 ---
 
+## More Software by WinterShogun Tech
+
+BlockVault is released **100% free & open-source** by **[WinterShogun Tech](https://wintershogun.tech)** to showcase zero-bloat, offline-first Rust engineering:
+
+| Product | Description | Availability |
+|---|---|---|
+| **[BlockVault](https://github.com/chronoarchon/blockvault)** | Sovereign BIP-39 + Scrypt + AES-256-GCM + Merkle Tree vault (CLI & GUI) | **100% Free & Open-Source (GPLv3)** |
+| **[LynTerminal](https://wintershogun.tech)** | Ultra-fast offline-first Rust billing, GST/non-GST POS, & inventory OS | **Free on Linux • Commercial Windows License** |
+| **[LynDesk](https://github.com/chronoarchon/lyndesk)** | Lightweight Rust personal productivity, notes, & financial goal tracker | **Free & Open-Source** |
+
+---
+
+## Contributing & Maintenance Policy
+
+This repository is **solo-maintained** by **WinterShogun Tech (`chronoarchon`)**. External pull requests and merges are **not accepted** — see [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports can be opened via GitHub Issues.
+
+---
+
 ## License
 
-MIT License. Copyright (c) 2026 chronoarchon.
+**GNU General Public License v3.0 (GPLv3)** with WinterShogun Tech Trademark Notice. Copyright (C) 2026 WinterShogun Tech (`chronoarchon`) — <https://wintershogun.tech>. See [LICENSE](LICENSE) for full terms.
