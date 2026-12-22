@@ -6,7 +6,7 @@
 [![Language: Rust](https://img.shields.io/badge/Language-Rust-orange.svg?style=flat-square&logo=rust)](https://www.rust-lang.org)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-blue.svg?style=flat-square)](https://github.com/chronoarchon/blockvault)
 [![QA](https://img.shields.io/badge/QA_Suite-12%2F12_Passed-brightgreen.svg?style=flat-square)](https://github.com/chronoarchon/blockvault)
-[![Release](https://img.shields.io/badge/Release-v2.2.0-blueviolet.svg?style=flat-square)](https://github.com/chronoarchon/blockvault/releases)
+[![Release](https://img.shields.io/badge/Release-v3.0.0-blueviolet.svg?style=flat-square)](https://github.com/chronoarchon/blockvault/releases)
 
 > **100% Free & Open-Source Everywhere (CLI + Desktop GUI)** — Built with Rust by **[WinterShogun Tech](https://wintershogun.tech)** (`chronoarchon`), creators of **[LynTerminal](https://wintershogun.tech)** offline Rust billing & POS software.
 
