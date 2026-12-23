@@ -3,8 +3,8 @@ name = "blockvault"
 version = "2.2.0"
 edition = "2021"
 authors = ["chronoarchon <chronoarchon@users.noreply.github.com>"]
-description = "Sovereign, cryptocurrency-grade folder encryption CLI using BIP-39 mnemonic seeds, Scrypt KDF, AES-256-GCM, and Merkle trees."
-license = "MIT"
+description = "Offline folder and file encryption CLI using BIP-39 recovery phrases, Scrypt KDF, AES-256-GCM, and Merkle trees."
+license = "GPL-3.0"
 repository = "https://github.com/chronoarchon/blockvault"
 keywords = ["cryptocurrency", "blockchain", "bip39", "aes-256-gcm", "merkle-tree"]
 
