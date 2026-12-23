@@ -1,68 +1,59 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-# BlockVault One-Line Installer
+# BlockVault One-Line Installer (Linux & macOS)
 # Usage: curl -fsSL https://raw.githubusercontent.com/chronoarchon/blockvault/main/install.sh | bash
 
-INSTALL_DIR="${HOME}/.blockvault"
 BIN_DIR="${HOME}/.local/bin"
-REPO_URL="https://github.com/chronoarchon/blockvault.git"
+REPO_SLUG="chronoarchon/blockvault"
+INSTALL_DIR="${HOME}/.blockvault"
 
-echo "=== Installing BlockVault (Rust Native Edition) ==="
-
-# Ensure ~/.local/bin exists
+echo "=== Installing BlockVault ==="
 mkdir -p "${BIN_DIR}"
 
-# Ensure Cargo/Rust toolchain is installed
+OS="$(uname -s)"
+ARCH="$(uname -m)"
+
+# Fast path: download prebuilt Linux x86_64 binary from latest GitHub release (no git/rust needed)
+if [[ "${OS}" == "Linux" && ( "${ARCH}" == "x86_64" || "${ARCH}" == "amd64" ) ]]; then
+  TAR_URL="https://github.com/${REPO_SLUG}/releases/latest/download/blockvault-linux-x86_64.tar.gz"
+  TMP_DIR="$(mktemp -d)"
+  if curl -fsSL "${TAR_URL}" -o "${TMP_DIR}/bv.tar.gz"; then
+    tar -xzf "${TMP_DIR}/bv.tar.gz" -C "${TMP_DIR}"
+    mv -f "${TMP_DIR}/blockvault" "${BIN_DIR}/blockvault"
+    chmod +x "${BIN_DIR}/blockvault"
+    rm -rf "${TMP_DIR}"
+    echo "Installed prebuilt BlockVault -> ${BIN_DIR}/blockvault"
+    case ":${PATH}:" in
+      *:"${BIN_DIR}":*) ;;
+      *) echo "Add to PATH: export PATH=\"\${HOME}/.local/bin:\$PATH\"" ;;
+    esac
+    echo "Run 'blockvault --help' to get started."
+    exit 0
+  fi
+  rm -rf "${TMP_DIR}"
+fi
+
+# Fallback: compile from source via Rust + Cargo
 if ! command -v cargo >/dev/null 2>&1; then
-    echo "Notice: Cargo/Rust toolchain is required to build BlockVault."
-    echo "Installing Rust via rustup..."
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-    source "${HOME}/.cargo/env"
+  echo "Installing Rust via rustup..."
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+  # shellcheck disable=SC1091
+  source "${HOME}/.cargo/env"
 fi
 
-# Clone or update repository safely (handling divergent or corrupted history)
-if [ -d "${INSTALL_DIR}/.git" ]; then
-    echo "Updating existing installation in ${INSTALL_DIR}..."
-    cd "${INSTALL_DIR}"
-    if ! (git fetch --depth 1 origin main 2>/dev/null && git reset --hard origin/main 2>/dev/null); then
-        echo "Repository history changed or diverged. Performing clean setup..."
-        cd "${HOME}"
-        rm -rf "${INSTALL_DIR}"
-        git clone --depth 1 --quiet "${REPO_URL}" "${INSTALL_DIR}"
-    fi
+rm -rf "${INSTALL_DIR}"
+mkdir -p "${INSTALL_DIR}"
+if command -v git >/dev/null 2>&1; then
+  git clone --depth 1 --quiet "https://github.com/${REPO_SLUG}.git" "${INSTALL_DIR}"
 else
-    rm -rf "${INSTALL_DIR}"
-    echo "Downloading BlockVault to ${INSTALL_DIR}..."
-    git clone --depth 1 --quiet "${REPO_URL}" "${INSTALL_DIR}"
+  curl -fsSL "https://github.com/${REPO_SLUG}/archive/refs/heads/main.tar.gz" | tar -xz --strip-components=1 -C "${INSTALL_DIR}"
 fi
 
-if [ ! -f "${INSTALL_DIR}/Cargo.toml" ]; then
-    echo "Refreshing repository workspace..."
-    rm -rf "${INSTALL_DIR}"
-    git clone --depth 1 --quiet "${REPO_URL}" "${INSTALL_DIR}"
-fi
-
-# Build native release binary
-echo "Compiling optimized native binary with Cargo..."
 cd "${INSTALL_DIR}"
 cargo build --release --quiet
-
-# Install binary to ~/.local/bin
 cp -f "${INSTALL_DIR}/target/release/blockvault" "${BIN_DIR}/blockvault"
 chmod +x "${BIN_DIR}/blockvault"
 
-# Check PATH
-case ":${PATH}:" in
-    *:"${BIN_DIR}":*) ;;
-    *)
-        echo ""
-        echo "Notice: ${BIN_DIR} is not in your PATH."
-        echo "Add the following line to your shell profile (~/.bashrc or ~/.zshrc):"
-        echo "    export PATH=\"\${HOME}/.local/bin:\${PATH}\""
-        ;;
-esac
-
-echo ""
-echo "=== BlockVault installed successfully ==="
+echo "=== BlockVault built & installed -> ${BIN_DIR}/blockvault ==="
 echo "Run 'blockvault --help' to get started."

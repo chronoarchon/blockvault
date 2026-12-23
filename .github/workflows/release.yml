@@ -47,6 +47,44 @@ jobs:
           cd target/${{ matrix.target }}/release
           tar -czf ../../../${{ matrix.asset_name }} ${{ matrix.artifact_name }}
 
+      - name: Package Linux .deb and .rpm
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          sudo apt-get update && sudo apt-get install -y rpm
+          VER="${GITHUB_REF_NAME#v}"
+          mkdir -p deb_pkg/DEBIAN deb_pkg/usr/local/bin
+          cp target/${{ matrix.target }}/release/blockvault deb_pkg/usr/local/bin/blockvault
+          chmod 755 deb_pkg/usr/local/bin/blockvault
+          cat > deb_pkg/DEBIAN/control <<EOF
+          Package: blockvault
+          Version: ${VER}
+          Section: utils
+          Priority: optional
+          Architecture: amd64
+          Maintainer: WinterShogun Tech <support@wintershogun.tech>
+          Description: Offline BIP-39, Scrypt & AES-256-GCM folder and file encryption CLI
+          EOF
+          dpkg-deb --build deb_pkg "blockvault_${VER}_amd64.deb"
+          mkdir -p ~/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          cp target/${{ matrix.target }}/release/blockvault ~/rpmbuild/SOURCES/blockvault
+          cat > ~/rpmbuild/SPECS/blockvault.spec <<EOF
+          Name: blockvault
+          Version: ${VER}
+          Release: 1
+          Summary: Offline BIP-39, Scrypt & AES-256-GCM encryption CLI
+          License: GPL-3.0
+          BuildArch: x86_64
+          %description
+          Offline folder and file encryption CLI using BIP-39, Scrypt, and AES-256-GCM.
+          %install
+          mkdir -p %{buildroot}/usr/local/bin
+          install -m 755 %{_sourcedir}/blockvault %{buildroot}/usr/local/bin/blockvault
+          %files
+          /usr/local/bin/blockvault
+          EOF
+          rpmbuild -bb ~/rpmbuild/SPECS/blockvault.spec
+          cp ~/rpmbuild/RPMS/x86_64/blockvault-*.rpm "blockvault-${VER}-1.x86_64.rpm"
+
       - name: Package binary (Windows)
         if: matrix.os == 'windows-latest'
         shell: bash
@@ -57,7 +95,10 @@ jobs:
       - name: Publish Release Assets
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ matrix.asset_name }}
+          files: |
+            ${{ matrix.asset_name }}
+            *.deb
+            *.rpm
           name: "BlockVault ${{ github.ref_name }}"
           body: |
             ## BlockVault Release ${{ github.ref_name }}
