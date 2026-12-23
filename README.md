@@ -2,7 +2,7 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](https://www.gnu.org/licenses/gpl-3.0)
 [![Language: Rust](https://img.shields.io/badge/Language-Rust-orange.svg?style=flat-square&logo=rust)](https://www.rust-lang.org)
-[![Release](https://img.shields.io/badge/Release-v3.0.0-blueviolet.svg?style=flat-square)](https://github.com/chronoarchon/blockvault/releases)
+[![Release](https://img.shields.io/badge/Release-v3.1.2-blueviolet.svg?style=flat-square)](https://github.com/chronoarchon/blockvault/releases)
 
 BlockVault is a free, open-source file and folder encryption tool written in Rust. It locks local folders into single `.block` archives using BIP-39 12/24-word recovery phrases, Scrypt key derivation, AES-256-GCM encryption, and SHA-256 Merkle trees.
 
@@ -23,26 +23,29 @@ Everything runs offline on your machine. There are no accounts, no cloud servers
 - **AES-256-GCM:** Authenticated encryption with Additional Authenticated Data (AAD) so tampered files fail verification immediately.
 - **Zeroize Memory Cleanup:** Wipes keys, seeds, and plaintext buffers from RAM when dropped.
 - **RFC 6962 Merkle Trees:** Hashes files recursively (`0x00` leaf, `0x01` branch) so you can inspect a `.block` manifest and verify bit-level integrity before extracting.
-- **Windows Desktop GUI (`v3.0.0`):** Adds Shamir 2-of-3 key splitting, LSB steganography, DoD 5220.22-M file shredding, panic wipe (`Ctrl+Shift+X`), and printable recovery cards.
+- **Desktop GUI (`v3.1.1`):** Adds Apple-style visual Lock/Unlock/Inspect, Shamir M-of-N key splitting, image steganography, and 2-pass file shredding (with no panic wipe or auto-lock).
 
 ---
 
-## Install
+## Install (Desktop GUI vs Terminal CLI)
 
-### Windows Desktop GUI (`v3.0.0` — Free & Open Source)
-Download the installer from [GitHub Releases](https://github.com/chronoarchon/blockvault/releases/tag/v3.0.0):
-- [`BlockVault_3.0.0_x64-setup.exe`](https://github.com/chronoarchon/blockvault/releases/download/v3.0.0/BlockVault_3.0.0_x64-setup.exe)
-- [`BlockVault_3.0.0_x64_en-US.msi`](https://github.com/chronoarchon/blockvault/releases/download/v3.0.0/BlockVault_3.0.0_x64_en-US.msi)
+### 1. Desktop GUI App (`v3.1.1` — Free & Open Source)
+- **Windows (`x64` Setup `.exe`):** [`BlockVault_3.1.1_x64-setup.exe`](https://github.com/chronoarchon/blockvault/releases/download/v3.1.1/BlockVault_3.1.1_x64-setup.exe) (`3.40 MB`)
+- **Linux:** Build from source (`cargo build --release`) or use the CLI packages below.
+- **macOS:** CLI only (see below).
 
-### CLI — Linux & macOS
+### 2. Terminal CLI (`v3.1.2`)
+- **Linux (Debian / Ubuntu / Mint `.deb`):** [`blockvault_3.1.2_amd64.deb`](https://github.com/chronoarchon/blockvault/releases/download/v3.1.2/blockvault_3.1.2_amd64.deb)
+- **Linux (Fedora / RHEL `.rpm`):** [`blockvault-3.1.2-1.x86_64.rpm`](https://github.com/chronoarchon/blockvault/releases/download/v3.1.2/blockvault-3.1.2-1.x86_64.rpm)
+- **Linux & macOS (All Distros — One-Line `curl`):**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/chronoarchon/blockvault/main/install.sh | bash
 ```
-
-### CLI — Windows (PowerShell / CMD)
+- **Windows (PowerShell `irm` or Portable `.zip`):**
 ```powershell
 irm https://raw.githubusercontent.com/chronoarchon/blockvault/main/install.ps1 | iex
 ```
+([`blockvault-windows-x86_64.zip`](https://github.com/chronoarchon/blockvault/releases/download/v3.1.2/blockvault-windows-x86_64.zip))
 
 Or install with Cargo on any platform:
 ```bash
